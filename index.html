@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .iframe-container {
+        position: relative;
+        width: 80%;
+        height: 0;
+        padding-bottom: 56.25%;
+        margin: 1rem auto;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .iframe-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    @media (max-width: 768px) {
+        .iframe-container {
+            padding-bottom:75%;
+        }
+    }
+    </style>
+</head>
+<body>
+
+    <div>
+       <h2>our location</h2>
+    </div>
+
+    <div class="iframe-container">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-2.9800%2C53.4200%2C-2.9400%2C53.4400&layer=mapnik&marker=53.43089%2C-2.9600"
+                title="Anfield Map Location"
+                width="800"
+                height="450"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                sandbox="allow-scripts allow-same-origin allow-popups">
+        </iframe>
+
+        <p>
+            your browser does not support iframes.
+            please visit
+            <a href="https://www.openstreetmap.org/">OpenStreetMap</a>
+            to view the location
+        </p>
+
+    </div>
+
+    <div class="iframe-controls">
+
+    <button onclick="reloadFrame()">Reload Content</button>
+
+    <button onclick="toggleFullscreen()">Fullscreen</button>
+
+</div>
+
+<script>
+
+function reloadFrame() {
+
+    const frame = document.querySelector('iframe');
+
+    frame.src = frame.src;
+
+}
+
+function toggleFullscreen() {
+
+    const frame = document.querySelector('iframe');
+
+    if (frame.requestFullscreen) {
+
+        frame.requestFullscreen();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
